@@ -1,0 +1,87 @@
+/* ============================================================
+   ENERGIA — Design Tokens / CSS Variables
+   Edit this file to change the entire design system globally.
+   ============================================================ */
+
+:root {
+  /* ── Sidebar & Header (tetap hitam) ─────────────────────── */
+  --bg-sidebar:    #0a0a0a;
+  --bg-header:     #0d0d0d;
+
+  /* ── Content Area (vibrant deep navy + cyan) ─────────────── */
+  --bg-deepest:    #050d1c;   /* background halaman utama */
+  --bg-dark:       #071428;   /* background sekunder */
+  --bg-panel:      #0c1e3a;   /* panel card background */
+  --bg-panel-2:    #0f2545;   /* panel card secondary */
+
+  /* ── Accent Colors ───────────────────────────────────────── */
+  --accent-cyan:   #00e5ff;
+  --accent-blue:   #2979ff;
+  --accent-purple: #aa00ff;
+  --accent-green:  #00e676;
+  --accent-yellow: #ffd600;
+  --accent-red:    #ff3d57;
+  --accent-teal:   #1de9b6;
+
+  /* ── Text Colors (terang untuk konten) ──────────────────── */
+  --text-primary:   #d6eeff;   /* teks utama panel — biru muda cerah */
+  --text-secondary: #7ecfee;   /* teks sekunder */
+  --text-muted:     #3a7fa8;   /* teks redup */
+  --text-white:     #ffffff;
+
+  /* ── Borders ─────────────────────────────────────────────── */
+  --border-glow:   rgba(0, 229, 255, 0.35);
+  --border-dim:    rgba(0, 180, 230, 0.12);
+
+  /* ── Gradients ───────────────────────────────────────────── */
+  --grad-panel:    linear-gradient(145deg, #0d2240 0%, #071428 100%);
+  --grad-cyan:     linear-gradient(135deg, #00e5ff, #2979ff);
+  --grad-purple:   linear-gradient(135deg, #aa00ff, #00e5ff);
+  --grad-green:    linear-gradient(135deg, #00e676, #1de9b6);
+  --grad-header:   linear-gradient(180deg, #0a0a0a 0%, #0d0d0d 100%);
+  --grad-content-bg: linear-gradient(160deg, #071428 0%, #050d1c 60%, #0a0520 100%);
+
+  /* ── Glow / Shadow ───────────────────────────────────────── */
+  --glow-cyan:     0 0 14px rgba(0, 229, 255, 0.7), 0 0 35px rgba(0, 229, 255, 0.25);
+  --glow-blue:     0 0 12px rgba(41, 121, 255, 0.6), 0 0 28px rgba(41, 121, 255, 0.2);
+  --glow-purple:   0 0 14px rgba(170, 0, 255, 0.55), 0 0 35px rgba(170, 0, 255, 0.2);
+  --glow-green:    0 0 12px rgba(0, 230, 118, 0.65), 0 0 25px rgba(0, 230, 118, 0.2);
+  --glow-teal:     0 0 12px rgba(29, 233, 182, 0.6);
+  --shadow-panel:  0 4px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 229, 255, 0.1), inset 0 1px 0 rgba(0, 229, 255, 0.05);
+
+  /* ── Typography ────────────────────────────────────────── */
+  --font-title:    'Orbitron', monospace;
+  --font-body:     'Inter', sans-serif;
+
+  --fs-xs:   0.65rem;
+  --fs-sm:   0.75rem;
+  --fs-base: 0.875rem;
+  --fs-md:   1rem;
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  2rem;
+  --fs-3xl:  2.5rem;
+
+  /* ── Spacing ───────────────────────────────────────────── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* ── Borders ───────────────────────────────────────────── */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+
+  /* ── Transitions ───────────────────────────────────────── */
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Layout ────────────────────────────────────────────── */
+  --sidebar-width: 220px;
+  --header-height: 50px;
+}

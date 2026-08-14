@@ -1,0 +1,208 @@
+/* ============================================================
+   PowerStationStatus Panel Styles — isolated
+   Panel mengisi tinggi penuh, sections tersebar merata
+   ============================================================ */
+
+/* Container utama mengisi kartu sepenuhnya */
+.station-status-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: var(--sp-4);
+}
+
+/* ── Row atas: Ring Gauge + Legend ───────────────────────── */
+.station-status-top {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 0;
+}
+
+/* ── Ring Gauge ──────────────────────────────────────────── */
+.ring-gauge-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.ring-gauge {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+
+.ring-gauge svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.ring-gauge-track {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.1);
+  stroke-width: 7;
+}
+
+.ring-gauge-fill {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 251;
+  stroke-dashoffset: 63;
+  filter: drop-shadow(0 0 6px var(--accent-cyan));
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.ring-label {
+  font-size: 9px;
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+.ring-value {
+  font-family: var(--font-title);
+  font-size: 10px;
+  color: var(--accent-cyan);
+}
+
+/* ── Status Legend ───────────────────────────────────────── */
+.status-legend {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2) var(--sp-2);
+  align-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.legend-dot.green  { background: var(--accent-green); box-shadow: var(--glow-green); }
+.legend-dot.red    { background: var(--accent-red); }
+.legend-dot.gray   { background: var(--text-muted); }
+.legend-dot.yellow { background: var(--accent-yellow); }
+
+.legend-count {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 10px;
+  color: var(--text-primary);
+  margin-left: auto;
+}
+
+/* ── Gauge Cards Row ─────────────────────────────────────── */
+.gauge-cards-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-1);
+  min-height: 0;
+}
+
+.gauge-card {
+  background: rgba(0, 20, 60, 0.5);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0px;
+  transition: var(--transition);
+}
+
+.gauge-card:hover {
+  border-color: var(--border-glow);
+  background: rgba(0, 30, 80, 0.6);
+}
+
+.gauge-card-label {
+  font-size: 7px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gauge-card-label.temp  { color: #64b5f6; }
+.gauge-card-label.volt  { color: var(--accent-cyan); }
+.gauge-card-label.soc   { color: var(--accent-yellow); }
+
+/* ── Mini Gauge ──────────────────────────────────────────── */
+.mini-gauge {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.mini-gauge svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.mini-gauge-track {
+  fill: none;
+  stroke: rgba(100, 181, 246, 0.12);
+  stroke-width: 5;
+}
+
+.mini-gauge-fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.mini-gauge-fill.temp { stroke: #64b5f6;            filter: drop-shadow(0 0 4px #64b5f6); }
+.mini-gauge-fill.volt { stroke: var(--accent-cyan);  filter: drop-shadow(0 0 4px var(--accent-cyan)); }
+.mini-gauge-fill.soc  { stroke: var(--accent-yellow);filter: drop-shadow(0 0 4px var(--accent-yellow)); }
+
+.mini-gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7px;
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
+.mini-gauge-center.temp { color: #64b5f6; }
+.mini-gauge-center.volt { color: var(--accent-cyan); }
+.mini-gauge-center.soc  { color: var(--accent-yellow); }
+
+.gauge-card-value {
+  font-family: var(--font-title);
+  font-size: 7px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: center;
+  white-space: nowrap;
+}

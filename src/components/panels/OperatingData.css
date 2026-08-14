@@ -1,0 +1,68 @@
+/* ============================================================
+   OperatingData Panel Styles — isolated
+   Panel mengisi tinggi penuh, metric tersebar merata
+   ============================================================ */
+
+/* Container utama mengisi GlowCard sepenuhnya */
+.operating-data {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0;
+}
+
+/* Setiap row mengisi ruang secara merata */
+.op-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+/* Divider tipis antar row */
+.op-divider {
+  height: 1px;
+  background: var(--border-dim);
+  flex-shrink: 0;
+  margin: var(--sp-1) 0;
+}
+
+.op-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-1);
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
+}
+
+.op-metric:hover {
+  background: rgba(0, 229, 255, 0.04);
+}
+
+.op-metric-label {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.op-metric-value {
+  font-family: var(--font-title);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--accent-cyan);
+  text-shadow: var(--glow-cyan);
+  line-height: 1.1;
+}
+
+.op-metric-value.large {
+  font-size: var(--fs-lg);
+}
+
+.op-metric-value.normal {
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+  text-shadow: none;
+}

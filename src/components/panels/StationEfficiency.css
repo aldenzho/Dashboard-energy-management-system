@@ -1,0 +1,102 @@
+/* ============================================================
+   StationEfficiency Panel Styles — isolated
+   ============================================================ */
+
+/* Table mengisi tinggi panel penuh */
+.efficiency-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.efficiency-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.efficiency-table thead tr {
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.efficiency-table th {
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  font-weight: 500;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── Body rows ──────────────────────────────────────────── */
+.efficiency-table tbody tr {
+  border-bottom: 1px solid rgba(0, 229, 255, 0.06);
+  transition: background 0.2s ease;
+}
+
+.efficiency-table tbody tr:hover {
+  background: rgba(0, 229, 255, 0.05);
+}
+
+.efficiency-table td {
+  padding: var(--sp-3);
+  vertical-align: middle;
+}
+
+/* ── Rank badge ─────────────────────────────────────────── */
+.rank-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  font-family: var(--font-title);
+  flex-shrink: 0;
+}
+
+.rank-badge.gold   { background: var(--accent-yellow); color: #111; }
+.rank-badge.silver { background: #78909c;              color: #fff; }
+.rank-badge.other  { background: rgba(255,255,255,0.08); color: var(--text-secondary); }
+
+/* ── Station name cell ──────────────────────────────────── */
+.station-name-cell {
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Progress bar ───────────────────────────────────────── */
+.efficiency-bar-wrapper {
+  width: 100%;
+  height: 3px;
+  background: rgba(0, 229, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: var(--sp-2);
+}
+
+.efficiency-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+  border-radius: 2px;
+}
+
+/* ── Efficiency value ───────────────────────────────────── */
+.efficiency-value {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--accent-cyan);
+  text-shadow: var(--glow-cyan);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}

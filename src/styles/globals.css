@@ -1,0 +1,157 @@
+/* ============================================================
+   ENERGIA — Global Styles
+   Base reset, typography, scrollbar, and utility classes.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import './variables.css';
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deepest);
+  color: var(--text-primary);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Custom Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--accent-cyan); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+/* ── Typography Utilities ───────────────────────────────── */
+.font-title { font-family: var(--font-title); }
+.text-cyan   { color: var(--accent-cyan); }
+.text-blue   { color: var(--accent-blue); }
+.text-muted  { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+
+/* ── Glow Text ──────────────────────────────────────────── */
+.glow-cyan {
+  color: var(--accent-cyan);
+  text-shadow: var(--glow-cyan);
+}
+.glow-blue {
+  color: var(--accent-blue);
+  text-shadow: var(--glow-blue);
+}
+
+/* ── Animated Background Grid ───────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Neon Border ─────────────────────────────────────────── */
+.neon-border {
+  border: 1px solid var(--border-glow);
+  box-shadow: var(--shadow-panel), inset 0 0 20px rgba(0, 212, 255, 0.02);
+}
+
+.neon-border-purple {
+  border: 1px solid rgba(123, 47, 247, 0.4);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(123, 47, 247, 0.03);
+}
+
+/* ── Corner Decorators ───────────────────────────────────── */
+.corner-decorator {
+  position: relative;
+}
+.corner-decorator::before,
+.corner-decorator::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--accent-cyan);
+  border-style: solid;
+}
+.corner-decorator::before {
+  top: 0; left: 0;
+  border-width: 2px 0 0 2px;
+}
+.corner-decorator::after {
+  bottom: 0; right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* ── Pulse Animation ─────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: var(--glow-cyan); }
+  50%       { opacity: 0.7; box-shadow: none; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in { animation: fade-in 0.5s ease forwards; }
+.animate-slide-left { animation: slide-in-left 0.4s ease forwards; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* ── Flex / Grid Helpers ─────────────────────────────────── */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: var(--sp-1); }
+.gap-2 { gap: var(--sp-2); }
+.gap-3 { gap: var(--sp-3); }
+.gap-4 { gap: var(--sp-4); }
+
+/* ── Number Display ─────────────────────────────────────── */
+.metric-value {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--accent-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+/* ── Leaflet Popup Override (global) ─────────────────────── */
+/* Must be here in globals.css to guarantee it overrides
+   leaflet/dist/leaflet.css regardless of import order.      */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-content-wrapper.leaflet-popup-content-wrapper {
+  background: #3a3a3a !important;
+  background-color: #3a3a3a !important;
+  color: #e0e0e0 !important;
+  border: 1px solid rgba(0, 229, 255, 0.25) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-popup-tip,
+.leaflet-popup-tip.leaflet-popup-tip {
+  background: #3a3a3a !important;
+  background-color: #3a3a3a !important;
+}

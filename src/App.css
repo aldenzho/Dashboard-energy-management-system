@@ -1,0 +1,28 @@
+/* ============================================================
+   App Shell Layout — top-level structure only
+   ============================================================ */
+
+.app-shell {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-sidebar);
+}
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg-deepest);
+}
+
+.page-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+

@@ -1,0 +1,85 @@
+/* ============================================================
+   ENERGIA — Shared GlowCard UI Component Styles
+   ============================================================ */
+
+.glow-card {
+  background: var(--grad-panel);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+  transition: var(--transition);
+  animation: fade-in 0.5s ease forwards;
+}
+
+/* Top glowing accent line */
+.glow-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-blue), transparent);
+  opacity: 0.8;
+}
+
+/* Bottom-right corner bracket */
+.glow-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 18px; height: 18px;
+  border-bottom: 1.5px solid var(--accent-cyan);
+  border-right: 1.5px solid var(--accent-cyan);
+  border-radius: 0 0 var(--radius-lg) 0;
+  opacity: 0.6;
+}
+
+.glow-card:hover {
+  border-color: rgba(0, 229, 255, 0.55);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(0, 229, 255, 0.2),
+    inset 0 0 30px rgba(0, 229, 255, 0.03);
+  transform: translateY(-1px);
+}
+
+/* ── Card Header ─────────────────────────────────────────── */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.card-title {
+  font-family: var(--font-title);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card-title-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: var(--glow-cyan);
+  flex-shrink: 0;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.card-title-dot.purple { background: var(--accent-purple); box-shadow: var(--glow-purple); }
+.card-title-dot.green  { background: var(--accent-green);  box-shadow: var(--glow-green); }
+
+/* ── Section Title ───────────────────────────────────────── */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
